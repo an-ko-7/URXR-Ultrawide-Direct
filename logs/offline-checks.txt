@@ -1,0 +1,54 @@
+test_curve (test_offline.Checks.test_curve) ... ok
+test_mock_override_cleanup (test_offline.Checks.test_mock_override_cleanup) ... ok
+test_mode_targets (test_offline.Checks.test_mode_targets) ... ok
+test_patch (test_offline.Checks.test_patch) ... ok
+test_reject (test_offline.Checks.test_reject) ... ok
+test_timing (test_offline.Checks.test_timing) ... ok
+test_cancel (test_reconnect.Scenario.test_cancel) ... Wide trial running
+ok
+test_cancel_admin (test_reconnect.Scenario.test_cancel_admin) ... ok
+test_closed_lid (test_reconnect.Scenario.test_closed_lid) ... Wide trial running
+Wide confirmed
+ok
+test_closed_lid_reconnect (test_reconnect.Scenario.test_closed_lid_reconnect) ... Wide trial running
+Wide confirmed
+ok
+test_decline_reconnect_before_admin (test_reconnect.Scenario.test_decline_reconnect_before_admin) ... ok
+test_dialog_timeout_restores (test_reconnect.Scenario.test_dialog_timeout_restores) ... Wide trial running
+ok
+test_dynamic_mirroring (test_reconnect.Scenario.test_dynamic_mirroring) ... ok
+test_factory_with_old_scale (test_reconnect.Scenario.test_factory_with_old_scale) ... Wide trial running
+Wide confirmed
+ok
+test_hotplug_settles (test_reconnect.Scenario.test_hotplug_settles) ... ok
+test_lost_timer (test_reconnect.Scenario.test_lost_timer) ... ok
+test_never_rewrite_other_scales_or_extended (test_reconnect.Scenario.test_never_rewrite_other_scales_or_extended) ... ok
+test_no_curve (test_reconnect.Scenario.test_no_curve) ... Wide trial running
+Wide confirmed
+ok
+test_open_lid (test_reconnect.Scenario.test_open_lid) ... Wide trial running
+Wide confirmed
+ok
+test_other_override (test_reconnect.Scenario.test_other_override) ... ok
+test_prepare_closed_lid_real_flow (test_reconnect.Scenario.test_prepare_closed_lid_real_flow) ... Reconnect only these glasses to DP-2 within 90 seconds.
+Wide trial running
+Wide confirmed
+ok
+test_read_only_info (test_reconnect.Scenario.test_read_only_info) ... ok
+test_reject_connector_change (test_reconnect.Scenario.test_reject_connector_change) ... ok
+test_stale_factory_scale (test_reconnect.Scenario.test_stale_factory_scale) ... ok
+test_sync_curve_after_lid_change (test_reconnect.Scenario.test_sync_curve_after_lid_change) ... ok
+test_toggle_back (test_reconnect.Scenario.test_toggle_back) ... ok
+test_unplug_before_change (test_reconnect.Scenario.test_unplug_before_change) ... ok
+test_unverified_timing (test_reconnect.Scenario.test_unverified_timing) ... ok
+test_wide_only_already_wide (test_reconnect.Scenario.test_wide_only_already_wide) ... Ultrawide already active
+ok
+test_wide_only_ready (test_reconnect.Scenario.test_wide_only_ready) ... Wide trial running
+Wide confirmed
+ok
+test_wide_only_unprepared (test_reconnect.Scenario.test_wide_only_unprepared) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.104s
+
+OK

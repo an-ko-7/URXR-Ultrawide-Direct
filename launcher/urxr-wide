@@ -1,0 +1,324 @@
+#!/usr/bin/python3 -I
+"""Toggle the current URXR ONE between normal and exact CTA ultrawide."""
+import fcntl,json,os,subprocess as sp,sys,time,uuid
+from pathlib import Path
+src=Path(__file__).resolve()
+normal=(2560,1440,90)
+wide=(2560,1080,60)
+preference=Path.home()/'.config/urxr-wide-curve'
+effect_bus=('/usr/bin/busctl','--user','call','org.kde.KWin','/Effects','org.kde.kwin.Effects')
+plugin='urxrtext'
+legacy=('urxradaptive','urxrsharp','urxrcurve','urxrwidecurve','urxrprojection')
+def effect(action,name=plugin):
+    return cmd(*effect_bus,action,'s',name)
+def curve_status():
+    return cmd(*effect_bus,'debug','ss',plugin,'stats')
+def clear_curve():
+    for name in (plugin,*legacy):
+        if effect('isEffectLoaded',name)=='b true':
+            effect('unloadEffect',name)
+            require(effect('isEffectLoaded',name)=='b false','KDE did not unload the curve.')
+def enable_curve():
+    d,l=read()
+    require(d['exact'] and matches(d,l,True),'The 1500R effect needs the tested URXR wide mode.')
+    if any(effect('isEffectLoaded',item)=='b true' for item in legacy):clear_curve()
+    if effect('isEffectLoaded')=='b true':
+        if 'active=1 pointer=1' in curve_status():return
+        clear_curve()
+    require(effect('isEffectSupported')=='b true','1500R is unavailable for this layout or KWin version. The wide desktop stays flat.')
+    try:
+        require(effect('loadEffect')=='b true','KWin could not load 1500R.')
+        for _ in range(10):
+            time.sleep(.1)
+            if 'active=1 pointer=1' in curve_status():return
+        raise RuntimeError('1500R could not draw on this layout. The wide desktop stays flat.')
+    except Exception:
+        clear_curve()
+        raise
+def remember(on):
+    temp=preference.with_name(preference.name+'.'+uuid.uuid4().hex)
+    with temp.open('x') as out:out.write('on\n' if on else 'off\n')
+    temp.replace(preference)
+def require(cond,msg):
+    if not cond: raise RuntimeError(msg)
+def cmd(*args,timeout=3):
+    return sp.check_output(args,timeout=timeout,text=True).strip()
+def doctor(*args):
+    return cmd('/usr/bin/kscreen-doctor',*args)
+def timing(m):
+    return m['size']['width'],m['size']['height'],round(m['refreshRate'],3)
+def mode(d,t):
+    choices=[str(m['id']) for m in d['modes'] if timing(m)==t]
+    require(len(choices)==1 and choices[0].isdigit(),'The exact URXR timing is unavailable. No substitute mode was selected.')
+    return choices[0]
+helper = Path('/usr/local/libexec/urxr-wide-adaptive')
+param = Path('/sys/module/drm/parameters/edid_firmware')
+title = 'URXR Wide'
+def profile(raw):
+    import runpy
+    lib = src.parent.parent/'tools/timing.py'
+    if src.parent == Path.home()/'.local/bin':
+        lib = Path.home()/'.local/lib/urxr-wide/timing.py'
+    try:
+        return runpy.run_path(str(lib))['inspect_block'](raw)
+    except ValueError as exc:
+        raise RuntimeError('The display does not match the tested URXR ONE. No mode changed.') from exc
+
+def read():
+    import re
+    ports=[p for p in Path('/sys/class/drm').glob('card*-DP-*')
+           if re.fullmatch(r'card[0-9]+-DP-[1-9][0-9]*',p.name)
+           and (p/'status').read_text().strip()=='connected']
+    require(len(ports)==1,'Connect one URXR directly and wait for the desktop.')
+    port=ports[0]
+    connector=port.name.split('-',1)[1]
+    raw=(port/'edid').read_bytes()
+    require(raw and (port/'status').read_text().strip()=='connected',
+            'Connect the URXR ONE to its usual port, wait for the desktop, then click again.')
+    exact=profile(raw)=='wide'
+    outputs=json.loads(doctor('-j'))['outputs']
+    active=[o for o in outputs if o['connected'] and o['enabled']]
+    ds={o['name']:o for o in active}
+    require(len(ds)==len(active) and connector in ds and set(ds)<= {connector,'eDP-1'},
+            'Enable the glasses and use them alone or with just the laptop panel.')
+    d,l=ds[connector],ds.get('eDP-1')
+    require((port/'edid').read_bytes()==raw,'Display changed. Wait a moment and try again.')
+    current=[m for m in d['modes'] if str(m['id'])==str(d['currentModeId'])]
+    require(len(current)==1,'KDE is updating the display list. Try again in a moment.')
+    d['timing']=timing(current[0])
+    d['exact']=exact
+    return d,l
+
+def matches(d,l,active):
+    if d['timing']!=(wide if active else normal) or abs(d['scale']-(1.125 if active else 1.5))>.001:return False
+    if not l:return not d['replicationSource']
+    a,b=(d,l) if active else (l,d)
+    return not a['replicationSource'] and str(b['replicationSource'])==str(a['id']) and l['pos']==d['pos']==dict(x=0,y=0)
+
+def safe(d,l):
+    require(d['rotation']==1 and (not l or l['rotation']==1),'Restore standard screen rotation first.')
+    require(d['timing']==normal or (d['exact'] and d['timing']==wide),
+            'Choose the preferred URXR 2560×1440 at 90 Hz in Display Configuration first.')
+    mode(d,normal)
+    if l:
+        require(not d['replicationSource'] or str(d['replicationSource'])==str(l['id']),'Unknown mirror source.')
+        require(not l['replicationSource'] or str(l['replicationSource'])==str(d['id']),'Unknown laptop mirror source.')
+
+def change(d,l,active):
+    safe(d,l)
+    if active:
+        require(d['exact'] and not param.read_text().strip(),'Timing preparation has not finished.')
+    prefix='output.'+d['name']
+    args=[prefix+'.mode.'+mode(d,wide if active else normal),prefix+'.scale.'+('1.125' if active else '1.5')]
+    if l:
+        a,b=(d['name'],'eDP-1') if active else ('eDP-1',d['name'])
+        args+=['output.'+a+'.mirror.none','output.'+a+'.priority.1','output.'+b+'.priority.2','output.'+b+'.mirror.'+a]
+    doctor(*args)
+    for _ in range(6):
+        time.sleep(.25)
+        new,panel=read()
+        if new["name"]==d["name"] and bool(panel)==bool(l) and matches(new,panel,active) and (not active or new['exact']):
+            return
+    raise RuntimeError('KDE did not confirm the requested mirror.')
+
+def restore():
+    try:clear_curve()
+    except Exception as e:print('Effect cleanup',e,file=sys.stderr)
+    for delay in (0,.4,1):
+        time.sleep(delay)
+        try:
+            d,l=read()
+            safe(d,l)
+            if not matches(d,l,False):change(d,l,False)
+            print('Normal display verified',flush=True)
+            return
+        except Exception:
+            if delay==1:raise
+
+def dialog(text,yes,no='Cancel',timeout=120):
+    try:
+        result=sp.run(['/usr/bin/kdialog','--title',title,'--yes-label',yes,'--no-label',no,
+                       '--warningyesno',text],timeout=timeout)
+        return result.returncode==0
+    except sp.TimeoutExpired:
+        return False
+
+def unlocked():
+    require(cmd('/usr/bin/busctl','--user','call','org.freedesktop.ScreenSaver','/ScreenSaver',
+                'org.freedesktop.ScreenSaver','GetActive')=='b false','Unlock the screen first.')
+
+def prepare():
+    d,l=read()
+    safe(d,l)
+    require(not param.read_text().strip(),'A display override is already in use. Try again after cleanup.')
+    require(helper.is_file() and not helper.is_symlink() and helper.stat().st_uid==0
+            and not helper.stat().st_mode & 0o022,'Install the reviewed URXR timing helper first.')
+    require(not d['exact'],'The timing is already available. Click the button again.')
+    unlocked()
+    if not matches(d,l,False):restore()
+    proc=sp.Popen(['/usr/bin/pkexec','--disable-internal-agent',str(helper),'--arm-once'],
+                  stdin=sp.DEVNULL,stdout=sp.PIPE,stderr=sp.STDOUT,text=True)
+    notice=None
+    try:
+        for line in proc.stdout:
+            print(line.rstrip(),flush=True)
+            if line.startswith('Reconnect only') and notice is None:
+                notice=sp.Popen(['/usr/bin/kdialog','--title',title,'--msgbox',
+                    'Reconnect the glasses now.\n\nUnplug the glasses and reconnect them once to the same port within 90 seconds. The desktop will switch automatically.'])
+        rc=proc.wait()
+    finally:
+        if notice and notice.poll() is None:
+            notice.terminate()
+            notice.wait(timeout=3)
+    require(not param.read_text().strip(),'Wait for the independent cleanup before retrying.')
+    if rc in (126,127) and notice is None:return False
+    require(rc==0,'Setup stopped or timed out. Reconnect the glasses and try again.')
+    expected=d['name']
+    for _ in range(28):
+        time.sleep(.45)
+        try:
+            d,l=read()
+            if d['exact'] and d['name']==expected:
+                mode(d,wide)
+                return True
+        except (RuntimeError,OSError,sp.SubprocessError,ValueError):
+            pass
+    raise RuntimeError('The exact timing is still unavailable. Check the connection.')
+
+def preferred():
+    return preference.exists() and preference.read_text().strip()=='on'
+
+def trial(d,l):
+    safe(d,l)
+    unlocked()
+    require(d['exact'] and not param.read_text().strip(),'Wait for timing cleanup and try again.')
+    mode(d,wide)
+    unit='urxr-mirror-reset-'+uuid.uuid4().hex[:12]
+    deadline=time.monotonic()+14.6
+    cmd('/usr/bin/systemd-run','--user','--quiet','--collect','--on-active=15s','--timer-property=AccuracySec=50ms',
+        '--unit='+unit,'/usr/bin/python3','-I',str(src),'restore')
+    timer=unit+'.timer'
+    keep=False
+    try:
+        cmd('/usr/bin/systemctl','--user','is-active',timer)
+        now,p=read()
+        require(bool(p)==bool(l) and now['exact'] and d['name']==now['name'],'Display setup changed.')
+        if not matches(now,p,True):change(now,p,True)
+        print('Wide trial running',flush=True)
+        if dialog('Keep this wide desktop?\n\nCheck your apps and taskbar in the glasses. Normal mode returns after 15 seconds unless you confirm.',
+                  'Keep wide','Restore now',max(.1,deadline-time.monotonic())):
+            a,b=read()
+            unlocked()
+            if a['name']==d['name'] and bool(b)==bool(l) and a['exact'] and matches(a,b,True) and time.monotonic()<deadline:
+                cmd('/usr/bin/systemctl','--user','stop',timer)
+                keep=True
+    finally:
+        if not keep:
+            restore()
+            sp.run(['/usr/bin/systemctl','--user','stop',timer],timeout=3,stderr=sp.DEVNULL)
+    if keep:
+        print('Wide confirmed',flush=True)
+        if preferred():enable_curve()
+
+def settled():
+    # Allow a click during a short hotplug or lid transition.
+    deadline=time.monotonic()+3
+    while True:
+        try:
+            return read()
+        except (RuntimeError,OSError,sp.SubprocessError,ValueError):
+            if time.monotonic()>=deadline:raise
+            time.sleep(.25)
+
+def sync_layout():
+    unlocked()
+    d,l=settled()
+    if d['exact'] and matches(d,l,True) and preferred():
+        enable_curve()
+    elif d['timing']==normal:
+        clear_curve()
+        # A factory reconnect can inherit only the old wide-mode scale.
+        # Repair that single value without reconfiguring extended desktops.
+        if (not d['exact'] and abs(d['scale']-1.125)<.001 and not l
+                and not d['replicationSource'] and not param.read_text().strip()):
+            safe(d,l)
+            doctor('output.'+d['name']+'.scale.1.5')
+
+def connection_info(d,l):
+    safe(d,l)
+    w,h,hz=d['timing']
+    current=f"{w} × {h} at {hz:g} Hz   ·   {d['scale']*100:g}% scale"
+    if param.read_text().strip():
+        note='Display setup is in progress. Wait for it to finish.'
+    elif not d['exact']:
+        note='Ultrawide needs one reconnect. Click URXR Wide and wait for the reconnect instructions before unplugging.'
+    else:
+        mode(d,wide)
+        note='Both modes are ready. You can switch without reconnecting.'
+        if l and not (d['replicationSource'] or l['replicationSource']):
+            note+=' Switching to ultrawide requires mirroring.'
+    return current+'\n\n'+note
+
+def toggle(*,wide_only=False):
+    d,l=settled()
+    safe(d,l)
+    if d['timing']==wide:
+        if wide_only:
+            print('Ultrawide already active',flush=True)
+            return sp.run(['/usr/bin/notify-send','URXR Wide','Ultrawide is already active.'],timeout=3)
+        return restore()
+    if wide_only and not d['exact']:
+        raise RuntimeError('Ultrawide needs one reconnect. Nothing changed. Click URXR Wide for guided setup.')
+    if d['exact']:
+        mode(d,wide)
+    if l and not (d['replicationSource'] or l['replicationSource']):
+        if not dialog('Replace this extended desktop with the URXR mirror? Restore uses laptop-first mirroring.', 'Mirror screens'):return
+    if not d['exact']:
+        require(not param.read_text().strip(),'Wait for the current display setup to finish.')
+        if not dialog('This connection needs one reconnect to enable ultrawide.\n\nApprove the administrator prompt first. Wait for the reconnect instructions before unplugging the glasses.',
+                      'Start setup'):return
+        if not prepare():return
+        d,l=settled()
+        if d['timing']==wide and not matches(d,l,True):
+            restore()
+            d,l=settled()
+    trial(d,l)
+
+def main():
+    action=sys.argv[1] if len(sys.argv)>1 else 'toggle'
+    if action=='restore':return restore()
+    if action=='status':
+        d,l=read()
+        print('URXR',d['name'],d['timing'],'scale',d['scale'],'exact profile',d['exact'],'panel',bool(l),
+              'normal mirror',matches(d,l,False),'wide mirror',matches(d,l,True),'curve preference',preferred())
+        return
+    if action=='curve-status':
+        print(curve_status() or 'Flat')
+        return
+    if action=='connection':
+        unlocked()
+        info=connection_info(*settled())
+        print(info,flush=True)
+        sp.run(['/usr/bin/kdialog','--title',title,'--msgbox',info],check=True)
+        return
+    require(action in ('toggle','wide-only','curve-on','curve-off','sync'),'Unknown action')
+    if action=='sync':time.sleep(1.3)
+    with (Path(os.environ['XDG_RUNTIME_DIR'])/'urxr-mirror-toggle.lock').open('a') as lock:
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return
+        if action=='curve-off':
+            clear_curve()
+            remember(False)
+        elif action=='curve-on':
+            enable_curve()
+            remember(True)
+        elif action=='sync':sync_layout()
+        else:toggle(wide_only=action=='wide-only')
+if __name__=='__main__':
+    try:main()
+    except Exception as e:
+        print(e,file=sys.stderr)
+        if sys.argv[1:]==['sync']:sys.exit(0)
+        if sys.argv[1:] not in (['status'],['curve-status']):
+            sp.run(['/usr/bin/notify-send','URXR Wide',str(e) if isinstance(e,RuntimeError) else 'Check the glasses and KDE Display Configuration.'],timeout=3)
+        sys.exit(1)

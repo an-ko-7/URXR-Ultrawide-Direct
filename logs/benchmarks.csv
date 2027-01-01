@@ -1,0 +1,12 @@
+environment,stage,sample_seconds_approx,gpu_device_busy_pct,kwin_pct_one_cpu_core,apu_power_w,curve_frame_start,curve_frame_end,curve_texture_bytes
+virtual,flat_idle_before,3.6,16.9,0.0,15.51,,,0
+virtual,flat_motion_before,3.6,20.1,17.9,16.31,,,0
+virtual,curve_idle,3.6,16.5,0.0,13.28,2,2,11059200
+virtual,curve_motion,3.6,21.4,17.4,16.41,62,280,11059200
+virtual,flat_idle_after,3.6,18.6,0.0,13.92,,,0
+virtual,flat_motion_after,3.6,20.1,15.7,16.11,,,0
+glasses,flat_before,4,16.2,7.4,,,,0
+glasses,curve_1,4,19.1,6.9,,27,186,22118400
+glasses,curve_2,4,19.2,7.2,,186,353,22118400
+glasses,curve_3,4,20.3,9.2,,353,553,22118400
+glasses,flat_after,4,16.7,7.4,,,,0

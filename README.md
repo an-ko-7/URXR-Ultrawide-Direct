@@ -1,0 +1,39 @@
+# URXR Wide
+
+**One click to switch between a normal and an ultrawide Linux desktop in your glasses.** Runs in Direct mode on KDE Plasma. No SDK, URXR Connect app or external ultrawide monitor required.
+
+[URXR One](https://www.unseen-reality.com/faq) glasses plug into a computer over USB-C and put a large virtual screen in front of you. URXR Wide lets you change the shape of that screen from the taskbar. Keep your editor, browser and notes side by side, then switch back for larger text or smoother video.
+
+![A curved KDE desktop with a system monitor on the left and a video editor on the right](docs/assets/desktop.webp)
+
+*Reconstructed preview. We applied the actual 1500R effect to a sanitized desktop screenshot. The image shows the software curve, without the lenses or camera passthrough.*
+
+[**Install on KDE**](docs/INSTALL.md) · [**Restore normal mode**](docs/INSTALL.md#recovery) · [**GNOME, macOS and Windows estimates**](docs/PORTING.md)
+
+## Two layouts, one button
+
+![Illustration comparing the 2560 × 1440 90 Hz normal desktop and the 2560 × 1080 60 Hz ultrawide desktop](docs/assets/modes.svg)
+
+Both modes send 2,560 pixels across. Ultrawide uses smaller interface elements to fit about **one third more workspace across** at the supplied settings. Fine text can look softer, especially with the curve on.
+
+1. **Plug in the glasses** directly and pin **URXR Wide** to your taskbar. Right-click → **Check URXR connection** to see whether both modes are ready.
+2. **Click to switch.** On a prepared connection the desktop switches immediately, without launching a companion app. The picture may blink briefly.
+3. **Choose Keep wide within 15 seconds.** Otherwise the utility requests normal mode again. Click the button once more to return to normal whenever you like.
+
+> **First connection or after a reboot?** If the extra mode is missing, choose **Start setup**, approve the administrator prompt and wait for the message before reconnecting the glasses once to the same port. To skip setup entirely, right-click → **Switch to ultrawide without reconnecting**. If the connection is unprepared, that action leaves it alone.
+
+## Prefer a curve?
+
+![Illustration of the same workspace and pointer on a flat desktop and with the 1500R curve](docs/assets/curve.svg)
+
+Right-click → **Enable 1500R curve**. The optional effect bends the desktop and pointer together. Turn it off to keep the same wide workspace flat. This is one continuous desktop. The glasses handle tracking themselves.
+
+## Will it work on my setup?
+
+**Hardware beta.** We’ve used this on one pair of URXR One glasses and one Lenovo Yoga with Radeon 780M graphics. The owner confirmed the latest firmware as of January 2027, but the exact build was not recorded. The only verified setup runs Kubuntu 26.04.1, Linux 7.0.0-56 and a customized KDE Plasma 6.6.7 Wayland desktop. The curve requires a matching KWin build. [Full configuration](logs/hardware.txt)
+
+Use a computer you can recover locally. Setup temporarily changes the display modes Linux offers for one port. It leaves the glasses’ firmware alone. An open laptop can mirror the glasses. With the lid closed the picture disappears during a reconnect. A timer cannot restore a frozen graphics driver.
+
+[How it works](docs/ENGINEERING.md) · [Field notes and measurements](logs/INDEX.md) · [Report a problem](docs/REPORTING.md)
+
+Independent community project. [GPL-2.0-or-later](COPYING) · [Credits and sources](NOTICES.md)

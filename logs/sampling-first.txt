@@ -1,0 +1,28 @@
+center scale 0.8705562281157794 center height 940.2007263650418 visible width 2485.928284341778
+current 1.00 filter=0 center=+0.0% median=+0.0% worst=+0.0% contrast=0.682 draw=1.379ms
+redrawn 1.50 filter=0 center=-7.4% median=+21.7% worst=-7.4% contrast=0.890 draw=1.393ms
+redrawn 1.50 filter=1 center=+27.9% median=+22.5% worst=+19.7% contrast=0.691 draw=0.578ms
+redrawn 1.50 filter=2 center=+21.4% median=+28.5% worst=+21.4% contrast=0.781 draw=0.399ms
+enlarged 1.50 filter=0 center=-42.2% median=-45.6% worst=-48.3% contrast=0.547 draw=1.405ms
+enlarged 1.50 filter=1 center=-101.6% median=-98.4% worst=-101.6% contrast=0.418 draw=0.580ms
+enlarged 1.50 filter=2 center=-78.3% median=-84.1% worst=-87.5% contrast=0.476 draw=0.373ms
+redrawn 2.00 filter=0 center=-53.9% median=-13.7% worst=-53.9% contrast=0.909 draw=1.418ms
+redrawn 2.00 filter=1 center=+55.1% median=+58.2% worst=+55.1% contrast=0.772 draw=0.688ms
+redrawn 2.00 filter=2 center=-10.8% median=+27.3% worst=-10.8% contrast=0.870 draw=0.551ms
+enlarged 2.00 filter=0 center=-47.1% median=-51.9% worst=-54.6% contrast=0.518 draw=1.416ms
+enlarged 2.00 filter=1 center=-92.6% median=-90.9% worst=-93.2% contrast=0.435 draw=0.688ms
+enlarged 2.00 filter=2 center=-69.1% median=-75.6% worst=-78.6% contrast=0.494 draw=0.535ms
+center scale 0.8705562281157794 center height 940.2007263650418 visible width 2485.928284341778
+current 1.00 filter=0 center=+0.0% median=+0.0% worst=+0.0% contrast=0.682 draw=1.380ms
+redrawn 1.50 filter=0 center=+4.1% median=+29.6% worst=+4.1% contrast=0.890 draw=1.393ms
+redrawn 1.50 filter=1 center=+38.9% median=+35.2% worst=+28.1% contrast=0.691 draw=0.575ms
+redrawn 1.50 filter=2 center=+32.9% median=+38.0% worst=+32.9% contrast=0.781 draw=0.364ms
+enlarged 1.50 filter=0 center=-25.0% median=-25.0% worst=-30.5% contrast=0.547 draw=1.392ms
+enlarged 1.50 filter=1 center=-70.2% median=-66.1% worst=-70.2% contrast=0.418 draw=0.574ms
+enlarged 1.50 filter=2 center=-52.8% median=-52.8% worst=-59.1% contrast=0.476 draw=0.373ms
+redrawn 2.00 filter=0 center=-38.3% median=+0.8% worst=-38.3% contrast=0.909 draw=1.418ms
+redrawn 2.00 filter=1 center=+62.2% median=+64.4% worst=+62.2% contrast=0.772 draw=0.677ms
+redrawn 2.00 filter=2 center=+2.1% median=+37.1% worst=+2.1% contrast=0.870 draw=0.545ms
+enlarged 2.00 filter=0 center=-29.1% median=-29.7% worst=-35.2% contrast=0.518 draw=1.415ms
+enlarged 2.00 filter=1 center=-63.0% median=-60.3% worst=-63.2% contrast=0.435 draw=0.684ms
+enlarged 2.00 filter=2 center=-45.0% median=-45.4% worst=-52.0% contrast=0.494 draw=0.553ms

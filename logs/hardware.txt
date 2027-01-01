@@ -1,0 +1,27 @@
+REFERENCE CONFIGURATION   /   ONE PHYSICAL HOST
+Laptop       Lenovo Yoga 7 2-in-1 14AHP9, type 83DK
+BIOS         P9CN33WW
+CPU          AMD Ryzen 7 8840HS
+GPU          AMD Radeon 780M Graphics, Phoenix, radeonsi, ACO
+OS           Kubuntu / Ubuntu 26.04.1 LTS, x86_64
+Kernel       7.0.0-56-generic, amdgpu DRM 3.64
+Desktop      Plasma 6.6.7, KWin Wayland 6.6.7, Qt 6.10.2
+Renderer     OpenGL 4.6 core, EGL, Mesa 26.2.4-1ubuntu1~26.04.1
+Internal     eDP-1, panel ATNA40CT01-0, 1920x1200, 125%
+External     URXR ONE, DP-1 over USB-C, Direct mode, no external UW monitor
+Firmware     Owner confirmed current at beta evaluation. Exact build unrecorded.
+Source EDID  1.4, 128 bytes, zero extensions, valid checksum
+DTD 1        2560x1440 @ 90.000 Hz, 378 MHz, totals 2800x1500
+DTD 2        1920x1080 @ 90.000 Hz, 222.75 MHz, totals 2200x1125
+DTD 3        1920x1080 @ 60.000 Hz, 148.50 MHz, totals 2200x1125
+DTD 4 slot   Monitor name URXR ONE
+KDE normal   2560x1440 @ 90.000 Hz, 150%
+KDE wide     2560x1080 @ 60.000 Hz, 112.5%, logical 2276x960
+Lab scope    DP-1 only during live GPU measurements, lid closed
+
+ADDITIONAL SCOPE
+Connector    DP-2 also verified on the same laptop, direct USB-C
+KDE          Customized panel, taskbar, window management and shortcuts
+Layout       1707x960 logical at normal scale, 2276x960 logical in wide
+Firmware     Current according to wearer during evaluation on 1 Jan 2027
+Scope        No stock KDE control install or second device was evaluated

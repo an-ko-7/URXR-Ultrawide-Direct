@@ -1,0 +1,22 @@
+Output with name or uuid Virtual-1 not found.
+client dpr 1.0 2560 1080
+urxrtext idle s "frames=2 active=1 pointer=1 bytes=11059200 passthrough=0 captures=0 filter=cubic detail=1"
+urxrtext idle fps 0.0 CPU KWin/client [0.0, 1.2] RSS MiB [201, 154] GPU busy 16.7 APU W 9.88
+urxrtext moving s "frames=51 active=1 pointer=1 bytes=11059200 passthrough=0 captures=0 filter=cubic detail=1"
+urxrtext moving fps 60.0 CPU KWin/client [18.2, 19.4] RSS MiB [212, 154] GPU busy 27.0 APU W 18.13
+client dpr 2.0 2560 1080
+urxrss idle s "frames=4 active=1 pointer=1 bytes=44236800 passthrough=0 captures=0 filter=ss2 client=2"
+urxrss idle fps 0.0 CPU KWin/client [0.0, 1.2] RSS MiB [275, 218] GPU busy 16.1 APU W 19.19
+urxrss moving s "frames=51 active=1 pointer=1 bytes=44236800 passthrough=0 captures=0 filter=ss2 client=2"
+urxrss moving fps 60.4 CPU KWin/client [60.4, 63.2] RSS MiB [275, 228] GPU busy 29.7 APU W 26.23
+client dpr 1.0 2560 1080
+urxrtext idle s "frames=2 active=1 pointer=1 bytes=11059200 passthrough=0 captures=0 filter=cubic detail=1"
+urxrtext idle fps 0.0 CPU KWin/client [0.0, 0.8] RSS MiB [222, 175] GPU busy 17.5 APU W 17.13
+urxrtext moving s "frames=51 active=1 pointer=1 bytes=11059200 passthrough=0 captures=0 filter=cubic detail=1"
+urxrtext moving fps 59.9 CPU KWin/client [17.4, 20.7] RSS MiB [212, 154] GPU busy 25.1 APU W 12.74
+client dpr 2.0 2560 1080
+urxrss idle s "frames=4 active=1 pointer=1 bytes=44236800 passthrough=0 captures=0 filter=ss2 client=2"
+urxrss idle fps 0.0 CPU KWin/client [0.0, 1.2] RSS MiB [275, 218] GPU busy 17.2 APU W 9.78
+urxrss moving s "frames=50 active=1 pointer=1 bytes=44236800 passthrough=0 captures=0 filter=ss2 client=2"
+urxrss moving fps 59.1 CPU KWin/client [54.6, 60.4] RSS MiB [317, 260] GPU busy 24.6 APU W 17.19
+client dpr 1.0 2560 1080

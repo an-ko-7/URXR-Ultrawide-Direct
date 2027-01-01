@@ -1,0 +1,21 @@
+client dpr 1.125 2276 960
+urxrbase idle s "frames=2 active=1 pointer=1 bytes=22118400 passthrough=0 captures=0 filter=cubic detail=1"
+urxrbase idle fps 0.0 CPU KWin/client [0.0, 0.9] RSS MiB [202, 156] GPU busy 14.9 APU W 9.06
+urxrbase moving s "frames=99 active=1 pointer=1 bytes=22118400 passthrough=0 captures=0 filter=cubic detail=1"
+urxrbase moving fps 59.9 CPU KWin/client [16.7, 22.0] RSS MiB [212, 155] GPU busy 26.3 APU W 14.69
+client dpr 2.25 2276 960
+urxrss idle s "frames=4 active=1 pointer=1 bytes=88473600 passthrough=0 captures=0 filter=ss2 client=2.25"
+urxrss idle fps 0.0 CPU KWin/client [0.0, 0.9] RSS MiB [276, 219] GPU busy 15.5 APU W 10.61
+urxrss moving s "frames=97 active=1 pointer=1 bytes=88473600 passthrough=0 captures=0 filter=ss2 client=2.25"
+urxrss moving fps 59.1 CPU KWin/client [44.8, 63.1] RSS MiB [318, 261] GPU busy 31.2 APU W 20.18
+client dpr 1.125 2276 960
+urxrbase idle s "frames=2 active=1 pointer=1 bytes=22118400 passthrough=0 captures=0 filter=cubic detail=1"
+urxrbase idle fps 0.0 CPU KWin/client [0.0, 0.9] RSS MiB [212, 166] GPU busy 16.7 APU W 10.15
+urxrbase moving s "frames=98 active=1 pointer=1 bytes=22118400 passthrough=0 captures=0 filter=cubic detail=1"
+urxrbase moving fps 60.1 CPU KWin/client [15.5, 20.6] RSS MiB [212, 155] GPU busy 27.3 APU W 14.96
+client dpr 2.25 2276 960
+urxrss idle s "frames=4 active=1 pointer=1 bytes=88473600 passthrough=0 captures=0 filter=ss2 client=2.25"
+urxrss idle fps 0.0 CPU KWin/client [0.0, 0.9] RSS MiB [276, 219] GPU busy 15.6 APU W 11.79
+urxrss moving s "frames=97 active=1 pointer=1 bytes=88473600 passthrough=0 captures=0 filter=ss2 client=2.25"
+urxrss moving fps 59.3 CPU KWin/client [46.0, 65.7] RSS MiB [318, 261] GPU busy 30.6 APU W 23.44
+client dpr 1.125 2276 960

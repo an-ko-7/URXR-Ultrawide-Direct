@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.edid
+*.bin
+*.so
+*.zip
+*.log
+*.jsonl
+*.pdf
+*.jpg
+*.png
+*.env
+private/
+build/
+.env*

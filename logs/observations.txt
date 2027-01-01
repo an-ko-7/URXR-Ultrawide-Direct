@@ -1,0 +1,50 @@
+URXR ONE   /   LAB NOTES   /   30 DEC 2026
+Curated event sequence from local test output and wearer reports.
+No complete system logs. Numbering indicates order, not elapsed time.
+
+01  Baseline   DP-1 preferred 2560x1440 @ 90 Hz, scale 1.50.
+               Laptop lid closed. No custom modes.
+02  RB trial   2560x1080 @ 89.954 Hz accepted by KDE. Black in glasses.
+               Automatic rollback, 1440p confirmed. Custom mode removed.
+03  RB trial   2560x1080 @ 59.978 Hz accepted by KDE. Black again.
+               Rollback, custom mode removed. Saved layout matched baseline.
+04  Sequence   Lid open, internal display primary. Switched through listed
+               1920x1080 @ 60 Hz and then 2560x1080 @ 59.978 Hz.
+               Brief desktop then black. Internal display usable throughout.
+               Returned to original mirror. Custom mode removed.
+05  Override   Temporary DP-1 EDID file. DTD 2 replaced. One reconnect.
+               Single AMD REG_WAIT warning before re-enumeration.
+               No sustained stall observed. Cause of warning unresolved.
+               Parameter cleared and temporary file removed before tests.
+06  Exact      198 MHz 2560x1080 @ 60.000 Hz. Desktop visible.
+               Second trial with four numbered corners and circle confirmed.
+               Both timed tests returned to 1440p mirror.
+07  Accepted   Glasses primary at 1.125, internal mirror at 1.25.
+               Later verified glasses only, internal output disabled.
+08  Still A/B  10.8 degrees per side felt subtle. Chose 1500R model.
+09  Diagnostic Isolated KWin help invocation activated an extra headless
+               xdg-desktop-portal-kde instance. SIGABRT during Qt startup.
+               Live services and document mount healthy. No portal restart.
+               Follow-up virtual tests blocked all D-Bus service activation.
+10  Virtual    Two load/render/unload cycles. Synthetic motion comparison.
+               No idle redraw observed during the short idle sample.
+11  Live       Independent 15 s unload. Wearer confirmed pointer and visual.
+               KWin survived. Effect unloaded automatically. See CSV.
+12  Enabled    Curve switched on after acceptance. Same KWin process,
+               same 2560x1080 at 60.000 and scale 1.125. No new matching
+               crash, GPU timeout or pending rollback at final check.
+
+Selected KWin effect debug lines (arguments and identifiers omitted)
+virtual    URXR 1500R rendered QSize(2560, 1080) 32856
+live       URXR 1500R rendered QSize(2560, 1080) 34842
+trial      frames=27 active=1 pointer=1 bytes=22118400
+trial      frames=186 active=1 pointer=1 bytes=22118400
+trial      frames=353 active=1 pointer=1 bytes=22118400
+trial      frames=553 active=1 pointer=1 bytes=22118400
+enabled    frames=10 active=1 pointer=1 bytes=22118400
+enabled    frames=331 active=1 pointer=1 bytes=22118400
+
+The earlier machine history includes a sustained AMD display stall with
+DMCUB and page-flip timeouts during a lock/reconnect event. It preceded
+these trials. There is no established causal link. Timers cannot repair
+an unresponsive compositor, a GPU lockup or a disconnected fallback.

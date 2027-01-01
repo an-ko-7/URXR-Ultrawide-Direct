@@ -1,0 +1,35 @@
+URXR One / Direct mode / sanitized field notes
+Summarized from device readbacks and wearer observations. No device serials.
+
+Open lid       Wide at 112.5%, laptop mirrors the glasses. Smaller replica
+               once caused two pointers. Keeping the projected pointer on
+               the glasses resolved this in the wearer check.
+Closed lid     One active output. 2560x1080 @ 60 Hz, pointer aligned.
+Capture        Offscreen views skip projection. Spectacle selection and
+               saved image appeared correct to the wearer.
+Higher mode    3440x1440 @ 59.973 Hz attempt retired. DisplayPort link
+               programming failed during rollback. Factory profile returned.
+               Blue passthrough and unstable tracking were reported, then
+               cleared. Mechanism unknown. Do not retry.
+Intermittent   Static reported separately. Passthrough remained available.
+               Reconnect times alone do not identify the cause.
+Preparation    Driver debug hotplug unavailable with kernel lockdown.
+               Manual same-port reconnect worked. Assignment cleared.
+Reboot check   DP-2, original profile, flat, 2560x1440 @ 90.000 Hz.
+               GPU source and scanout both 2560x1440. Link GOOD.
+               One physical reconnect subsequently prepared wide again.
+
+PREPARED CONNECTION / closed lid / 1 Jan 2027
+Step      Output     Hz    Clock MHz   Scale    Link
+Start     2560x1080  60    198         1.125    GOOD
+Normal    2560x1440  90    378         1.500    GOOD
+Wide      2560x1080  60    198         1.125    GOOD
+Verify    2560x1080  60    198         1.125    GOOD
+
+Same USB enumeration throughout. No disconnect during this cycle.
+Saved layout matched before and after. Recovery timer inactive afterward.
+Final effect readback
+active=1 pointer=1 bytes=22118400 passthrough=0 captures=0 filter=cubic detail=1
+
+The mode-switching functions ran live. The latest menu changes were
+verified separately via the application cache and simulated dispatch.

@@ -1,0 +1,21 @@
+EDID offset 0x48 (72 decimal), 18 bytes. DTD 2 only.
+Before    03 57 80 18 71 38 2d 40 58 2c 45 00 c0 6c 00 00 00 1e
+After     58 4d 00 b8 a1 38 14 40 f8 2c 45 00 40 84 63 00 00 1e
+Then      byte[127] = (-sum(bytes[0:127])) & 0xff
+No extension added. The DTD matches CTA VIC 90 timings. No VIC was
+inserted into a CTA extension. Reported physical size in this DTD is
+1600x900 mm. This field is metadata, not the geometry of the 1500R model.
+
+Reference output, edid-decode --vic 90
+VIC  90:  2560x1080   60.000000 Hz  64:27    66.000 kHz    198.000000 MHz
+               Hfront  248 Hsync  44 Hback  148 Hpol P
+               Vfront    4 Vsync   5 Vback   11 Vpol P
+
+Observed output, edid-decode against cached connector (trimmed)
+DTD 2:  2560x1080   60.000000 Hz  64:27    66.000 kHz    198.000000 MHz (1600 mm x 900 mm)
+               Hfront  248 Hsync  44 Hback  148 Hpol P
+               Vfront    4 Vsync   5 Vback   11 Vpol P
+
+Timing notation for comparison only
+Modeline "2560x1080_60" 198.000 2560 2808 2852 3000 1080 1084 1089 1100 +HSync +VSync
+198000000 / 3000 / 1100 = 60.000000

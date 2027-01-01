@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="402" viewBox="0 0 1160 402" role="img" aria-labelledby="t d">
+<title id="t">Two layouts for one pair of glasses</title>
+<desc id="d">At the reference scaling the normal desktop fits two windows, and the wide desktop has room for a third. The taskbar button switches in either direction.</desc>
+<defs>
+ <linearGradient id="night" x2="1" y2=".35"><stop stop-color="#0e1c32"/><stop offset="1" stop-color="#0a1121"/></linearGradient>
+ <linearGradient id="sea" x1="0" x2=".95" y1="0" y2="1"><stop stop-color="#1f526b"/><stop offset="1" stop-color="#28c4bf"/></linearGradient>
+ <linearGradient id="dawn" x2=".5" y2="1"><stop stop-color="#323d8e"/><stop offset=".62" stop-color="#967fdc"/><stop offset="1" stop-color="#ffb88d"/></linearGradient>
+ <linearGradient id="aqua" x2=".8" y2="1"><stop stop-color="#a1ffe9"/><stop offset="1" stop-color="#40ebec"/></linearGradient>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#758aaf" opacity=".21"/></pattern>
+ <g id="dots" fill="#869ebf"><circle r="2"/><circle cx="7" r="2"/><circle cx="14" r="2"/></g>
+ <g id="notes">
+  <rect width="126" height="143" rx="6" fill="#f3f5ff"/>
+  <use href="#dots" x="10" y="9"/>
+  <rect x="11" y="22" width="104" height="48" rx="3" fill="url(#dawn)"/>
+  <circle cx="84" cy="40" r="9" fill="#fff2cb"/>
+  <path d="M11 56L33 38 59 58 76 48 115 64V70H11Z" fill="#494c95"/>
+  <path d="M11 63L49 50 71 62 96 53 115 57V70H11Z" fill="#1e315d"/>
+  <path d="M14 84H79" stroke="#1b2b50" stroke-width="6" stroke-linecap="round"/>
+  <path d="M13 97H111 M13 105H102 M13 113H110 M13 121H72" stroke="#9cabcb" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g id="code">
+  <rect width="171" height="143" rx="6" fill="#111d32"/>
+  <use href="#dots" x="11" y="9"/>
+  <path d="M0 19H171M24 19V143" stroke="#31415c"/>
+  <path d="M12 30V129" stroke="#5d7396" stroke-dasharray="3 8" stroke-width="5"/>
+  <g stroke-width="4" stroke-linecap="round">
+   <path d="M36 31H65 M46 53H83 M54 75H72 M36 109H60 M46 120H72" stroke="#55e8d5"/>
+   <path d="M74 31H112 M46 42H63 M54 64H84 M83 75H115 M46 87H81 M70 109H98" stroke="#9aabff"/>
+   <path d="M73 42H138 M92 53H136 M95 64H145 M80 120H122" stroke="#f8be93"/>
+  </g>
+ </g>
+ <g id="graph">
+  <rect width="131" height="143" rx="6" fill="#142441"/>
+  <use href="#dots" x="11" y="9"/>
+  <path d="M12 36H119 M12 56H119 M12 76H119 M12 96H119" stroke="#334667"/>
+  <path d="M12 90L28 63 47 76 61 47 75 58 91 40 104 48 119 27" fill="none" stroke="#5bf2d4" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#a2a3ff"><rect x="12" y="110" width="12" height="20"/><rect x="31" y="119" width="12" height="11"/><rect x="50" y="107" width="12" height="23"/><rect x="69" y="114" width="12" height="16"/><rect x="88" y="104" width="12" height="26"/><rect x="107" y="109" width="12" height="21"/></g>
+ </g>
+ <g id="dock">
+  <rect width="106" height="19" rx="8" fill="#101d32"/>
+  <rect x="9" y="5" width="9" height="9" rx="2" fill="#7fa8ff"/>
+  <circle cx="32" cy="9.5" r="5" fill="#e1a3ff"/>
+  <rect x="44" y="4" width="18" height="11" rx="2" fill="none" stroke="#71fff1" stroke-width="1.5"/>
+  <path d="M47 9.5H59 M50 7L47 9.5 50 12 M56 7L59 9.5 56 12" stroke="white" fill="none"/>
+  <rect x="70" y="5" width="9" height="9" rx="2" fill="#ffb880"/>
+  <circle cx="92" cy="9.5" r="5" fill="#5febd1"/>
+ </g>
+</defs>
+<rect width="1160" height="402" rx="22" fill="url(#night)"/>
+<rect width="1160" height="402" rx="22" fill="url(#grid)"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#f5faff">
+ <g font-size="24" font-weight="bold"><text x="231" y="54">Normal</text><text x="853" y="54">Ultrawide</text></g>
+ <rect x="39" y="84" width="384" height="216" rx="12" fill="url(#sea)" stroke="#82f7ed" stroke-width="2"/>
+ <rect x="597" y="84" width="512" height="216" rx="12" fill="url(#sea)" stroke="#82f7ed" stroke-width="2"/>
+ <use href="#notes" x="75" y="106"/><use href="#code" x="215" y="106"/><use href="#dock" x="178" y="269"/>
+ <use href="#notes" x="624" y="106"/><use href="#code" x="764" y="106"/><use href="#graph" x="949" y="106"/><use href="#dock" x="800" y="269"/>
+ <g transform="translate(510 186)">
+  <rect x="-37" y="-25" width="74" height="50" rx="10" fill="#102340" stroke="url(#aqua)" stroke-width="5"/>
+  <path d="M-23 0H23M-14 -9L-23 0 -14 9M14 -9L23 0 14 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text y="61" fill="#92fce9" font-size="16" font-weight="bold">One click</text>
+ </g>
+ <g font-size="22" font-weight="bold"><text x="231" y="347">2560 × 1440  ·  90 Hz</text><text x="853" y="347">2560 × 1080  ·  60 Hz</text></g>
+ <g fill="#b3c5df" font-size="16"><text x="231" y="376">Larger text and smoother motion</text><text x="853" y="376">More room side by side</text></g>
+</g></svg>
