@@ -2,7 +2,15 @@
 
 **One click to switch between a normal and an ultrawide Linux desktop in your glasses.** Runs in Direct mode on KDE Plasma. No SDK, URXR Connect app or external ultrawide monitor required.
 
-[URXR One](https://www.unseen-reality.com/faq) glasses plug into a computer over USB-C and put a large virtual screen in front of you. UUD lets you change the shape of that screen from the taskbar. Keep your editor, browser and notes side by side, then switch back for larger text or smoother video.
+[![Unseen Reality illustration of a person wearing URXR One glasses at a laptop, with email, a video call and a chat window in view](docs/assets/urxr-one.webp)](https://www.youtube.com/watch?v=026BI2QdKoo)
+
+*[Product illustration by Unseen Reality](https://www.unseen-reality.com/images/laptop%20new.png)* · [**▶ Watch Introducing URXR One on YouTube**](https://www.youtube.com/watch?v=026BI2QdKoo)
+
+## What UUD adds
+
+[URXR One](https://www.unseen-reality.com/faq) glasses plug into a computer over USB-C. In Direct mode, you see one large virtual screen. The illustration above shows the manufacturer’s multi-window experience.
+
+UUD lets you change the shape of **one KDE desktop** from the taskbar. Spread your editor, browser and notes across an ultrawide workspace, then switch back for larger text or smoother video.
 
 ![A curved KDE desktop with a system monitor on the left and a video editor on the right](docs/assets/desktop.webp)
 
@@ -39,7 +47,5 @@ Use a computer you can recover locally. Setup temporarily changes the display mo
 ## Use and credit
 
 You can use, modify and sell the standalone UUD tools under the [MIT License](LICENSE). Keep the copyright and license notices with copies or substantial portions. The optional [KWin plugin](kwin/curve.cpp) remains [GPL-2.0-or-later](kwin/COPYING). See [licensing and credits](NOTICES.md) for the full scope.
-
-If UUD helps your project, we’d appreciate a link to [URXR Ultrawide Direct (UUD)](https://github.com/an-ko-7/URXR-Ultrawide-Direct). A [citation](CITATION.cff) is welcome and optional.
 
 *Co-developed with Codex GPT-6.3 Astra.*

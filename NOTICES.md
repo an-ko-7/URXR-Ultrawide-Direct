@@ -4,9 +4,7 @@
 
 - The [MIT License](LICENSE) covers the original standalone launcher, setup tools, scripts, checks, documentation and diagrams. This includes the independent [reconstruction shader](kwin/reconstruction.h) and [offscreen renderer](kwin/filter-check.cpp). Keep the required notices when reusing the MIT material.
 - The optional KWin integration ([effect](kwin/curve.cpp) and [plugin metadata](kwin/curve.json)) remains under [GPL-2.0-or-later](kwin/COPYING). Distribute the combined plugin under those terms and retain the MIT notice for the included shader. The flat toggle works independently of the plugin.
-- The [desktop preview](docs/assets/desktop.webp) is excluded from the software license. Third-party material retains its existing rights. License texts retain their own terms.
-
-If you build on UUD, please credit **URXR Ultrawide Direct contributors** and link to [the repository](https://github.com/an-ko-7/URXR-Ultrawide-Direct). This request is voluntary and adds no license condition.
+- The [product illustration](docs/assets/urxr-one.webp) and [desktop preview](docs/assets/desktop.webp) are excluded from the software license. Third-party material retains its existing rights. License texts retain their own terms.
 
 ## Sources and further reading
 
@@ -19,5 +17,7 @@ If you build on UUD, please credit **URXR Ultrawide Direct contributors** and li
 The scripts describe an independent experiment. Hardware names and trademarks belong to their respective owners. No vendor software or SDK is included.
 
 ## Artwork
+
+[Unseen Reality’s URXR One illustration](https://www.unseen-reality.com/images/laptop%20new.png) appears at the top of the README, converted to WebP at its original dimensions. It links to the manufacturer’s [Introducing URXR One](https://www.youtube.com/watch?v=026BI2QdKoo) video. UUD is an independent community project.
 
 The desktop preview is a reconstructed capture supplied by the tester. It contains third-party application interfaces, icons, content and wallpaper. It illustrates the display effect. The code license does not grant rights to the third-party artwork. The two layout diagrams are original illustrations.
