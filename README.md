@@ -6,6 +6,10 @@
 
 *[Product illustration by Unseen Reality](https://www.unseen-reality.com/images/laptop%20new.png)* · [**▶ Watch Introducing URXR One on YouTube**](https://www.youtube.com/watch?v=026BI2QdKoo)
 
+**[Public beta · v0.9.0-beta.1](https://github.com/an-ko-7/URXR-Ultrawide-Direct/releases/tag/v0.9.0-beta.1)** · [Download source ZIP](https://github.com/an-ko-7/URXR-Ultrawide-Direct/archive/refs/tags/v0.9.0-beta.1.zip)
+
+**Daily-driver tested on a single hardware configuration.** Live mode switching and the optional desktop curve are in regular use. We’re still evaluating installation reliability and compatibility with other setups.
+
 ## What UUD adds
 
 [URXR One](https://www.unseen-reality.com/faq) glasses plug into a computer over USB-C. In Direct mode, you see one large virtual screen. The illustration above shows the manufacturer’s multi-window experience.
@@ -44,7 +48,7 @@ The curve includes a lightweight sharpening filter. We left **2× supersampling*
 
 ## Will it work on my setup?
 
-**Hardware beta.** We’ve used this on one pair of URXR One glasses and one Lenovo Yoga with Radeon 780M graphics. The owner confirmed the latest firmware as of January 2027, but the exact build was not recorded. The only verified setup runs Kubuntu 26.04.1, Linux 7.0.0-56 and a customized KDE Plasma 6.6.7 Wayland desktop. The curve requires a matching KWin build. [Full configuration](logs/hardware.txt)
+**Tested setup.** One pair of URXR One glasses and a Lenovo Yoga with Radeon 780M graphics. The owner confirmed the latest firmware as of January 2027, but the exact build was not recorded. The only verified setup runs Kubuntu 26.04.1, Linux 7.0.0-56 and a customized KDE Plasma 6.6.7 Wayland desktop. The curve requires a matching KWin build. [Full configuration](logs/hardware.txt)
 
 Use a computer you can recover locally. Setup temporarily changes the display modes Linux offers for one port. It leaves the glasses’ firmware alone. An open laptop can mirror the glasses. With the lid closed the picture disappears during a reconnect. A timer cannot restore a frozen graphics driver.
 
