@@ -1,34 +1,64 @@
-# What would it take to port UUD?
+# Porting URXR Ultrawide Direct
 
-The quickest useful port is a flat toggle. First prove that the operating system can send **2560 × 1080 at exactly 60 Hz with the working timing** and restore the old desktop. Adding curvature is a separate project. The current effect runs inside KDE's window manager, where it can draw the desktop and pointer together.
+**If your computer already offers the exact ultrawide signal, a first working toggle could take hours.** Start by checking the modes your glasses actually receive. That check will tell you more about the size of the job than writing a menu or translating a shader.
 
-## Planning estimates
+## What we built in half an hour
 
-These are rough engineering estimates for one experienced developer with the hardware in hand and one target OS build. They assume the exact display mode can be made available safely. A prototype switches between two known modes, verifies the result and has timed recovery. A beta adds a user interface, setup, reconnect handling, the optional curve, pointer alignment, capture checks and packaging. Beta times include the prototype. No ports have been validated.
+On 30 December 2026, we went from the first recorded failed display trial to a working curved desktop in **29 minutes** on [one Kubuntu laptop](../logs/hardware.txt).
 
-| Target | Flat prototype | Beta with curve | Main uncertainty |
-| --- | ---: | ---: | --- |
-| Another KDE distribution, same KWin version and AMD driver | 1–3 days | 1–3 weeks | Package paths, matching private headers and permissions |
-| GNOME on Linux, Wayland | 3–7 days | 4–10 weeks | Applying the layout through Mutter and integrating the effect safely |
-| Windows 11 | 3–7 days | 6–12+ weeks | Whether the GPU exposes the exact mode, pointer handling and driver distribution |
-| macOS on Apple silicon | 4–10 days | 8–16+ weeks | Whether the mode can be exposed at all and whether capture latency is acceptable |
+| Minutes elapsed | Milestone |
+| ---: | --- |
+| 0 | A black screen, even though KDE accepted the mode. The timer restored the desktop. |
+| 11 | All four corner markers and the test circle at exactly 60 Hz. |
+| 14 | A working ultrawide toggle pinned to the taskbar. |
+| 29 | A live 1500R curve with the pointer aligned in the initial check. |
 
-A different GPU, a required signed driver, a compositor fork, multiple OS releases or an unavailable vendor interface could push these estimates much higher. If an OS cannot expose the exact timing, the native direct-display approach may be blocked. A virtual canvas inside a normal signal would be a different result.
+That was our first usable prototype. The clock starts at the first logged trial and excludes earlier preparation. Later sessions fixed a second pointer when mirroring, kept screenshots flat and improved reconnect handling. See the [trial sequence](../logs/observations.txt) and [follow-up checks](../logs/connection.txt).
 
-## Linux
+## How long might a port take?
 
-**KDE.** Reuse the Python launcher and timing validator. Replace Ubuntu-specific package checks, plugin directories and library names. Rebuild the effect against the exact KWin API. Start with the same AMD GPU family. Treat support for another graphics driver as its own hardware qualification.
+For comparable speed, plan on **a frontier coding model such as Astra 6.3 or Fable 5.2**, with access to the source, compiler and diagnostic output, plus a developer wearing the glasses and checking each result. A model can adapt the launcher, write tests and work through build errors while the developer checks what actually appears.
 
-**GNOME.** Replace KScreen and KDE dialogs with a GNOME front end. Read available modes, allowed scales and configuration serials from [Mutter DisplayConfig](https://github.com/GNOME/mutter/blob/main/data/dbus-interfaces/org.gnome.Mutter.DisplayConfig.xml). Try verification first, then a temporary layout with rollback. Check that the selected scale is actually supported. A shell extension could provide the menu. A full desktop warp may need Mutter changes, especially for the cursor, fullscreen bypass and screen sharing. Keep the system helper independent of the shell. [Linux EDID documentation](https://docs.kernel.org/admin-guide/edid.html)
+On a closely matched KDE system, we would now budget about an hour for the flat toggle where our [earlier estimate](https://github.com/an-ko-7/URXR-Ultrawide-Direct/blob/5585a0083bd1c83ab92c335446c1030e391ebb8c/docs/PORTING.md) allowed one to three days. That order-of-magnitude revision reflects both model assistance and the working code you can reuse. We did not benchmark models or time an unassisted build.
 
-## Windows
+These are estimates of **hands-on time for one developer on one machine**, starting from this repository. Only the original KDE setup has been tested. Each column includes the work to its left.
 
-Enumerate the current display paths with [QueryDisplayConfig](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-querydisplayconfig) and validate a candidate with [SetDisplayConfig](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdisplayconfig). Preserve the previous topology. A [monitor INF override](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/overriding-monitor-edids) introduces driver installation and removal work. A separate [indirect display driver](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/indirect-display-driver-model-overview) and Direct3D presenter might implement a curved workspace. Validate latency, the hardware pointer, secure desktop transitions and protected content before treating that as equivalent to the KDE effect.
+| Target | Flat toggle with timed recovery | First live curve with pointer | Packaged beta on that setup |
+| --- | ---: | ---: | ---: |
+| Another KDE distribution, matching KWin and AMD stack | 30–90 min | 1–3 hours | 1–2 days |
+| GNOME on Wayland | 2–6 hours | 1–3 days | 3–7 days |
+| Windows 11 | 2–8 hours | 2–5 days | 1–3 weeks |
+| macOS on Apple silicon | 3–8 hours | 2–5 days | 1–3 weeks |
 
-## macOS
+The estimates assume a working build environment, an available display mode and a way to draw the desktop and pointer together. A missing mode can block even the flat toggle. Budget separately for a new driver, a custom compositor build or signing and distribution beyond the test machine. If the curve is blocked, the flat toggle is still useful.
 
-Start with the modes Core Graphics reports and [CGDisplaySetDisplayMode](https://developer.apple.com/documentation/coregraphics/cgdisplaysetdisplaymode%28_%3A_%3A_%3A%29). Selecting a listed mode does not guarantee a way to add a missing one. For a curve, explore a separate workspace presented with Metal and [ScreenCaptureKit](https://developer.apple.com/documentation/screencapturekit). Account for screen recording permissions, input mapping, recursion, protected surfaces and Spaces. Check timing availability on the exact Mac and adapter before investing in rendering.
+## The first check on any platform
 
-## Acceptance criteria
+Compare the available signal with the [working timing](../logs/timing.txt). Look for **2560 × 1080 at 60.000 Hz**, a 198 MHz pixel clock, totals of 3000 × 1100 and positive syncs. A mode labeled “60 Hz” that actually ran at 59.978 Hz left the glasses black. If you cannot verify the timing, stop before switching.
 
-Verify all four corners, text proportions and pointer hit targets through the glasses. Repeat with the lid open, closed and after a reconnect. Confirm the original display returns when the user does nothing. Check warm and cold starts separately. Stop on a link failure. The [timing notes](../logs/timing.txt) explain why a matching resolution label alone is insufficient.
+Save the original layout and arm an independent 15-second rollback. Keep a separate recovery path available in case the graphics driver freezes. Let the first trial expire and confirm the original picture returns. Then check the corners and a circle through the glasses before keeping the mode.
+
+## Where to start on each platform
+
+### KDE Plasma
+
+Reuse the [launcher](../launcher/urxr-wide) and [timing validator](../tools/timing.py). Check package names, permissions and plugin paths. Rebuild the [effect](../kwin/curve.cpp) against the exact KWin version. A different GPU driver needs its own display checks.
+
+### GNOME
+
+Use [Mutter DisplayConfig](https://github.com/GNOME/mutter/blob/main/data/dbus-interfaces/org.gnome.Mutter.DisplayConfig.xml) to read the current layout, supported scales and configuration serial. Verify a temporary layout before applying it. A Shell extension could host the toggle. Test whether fullscreen windows and the pointer follow the curve. If they bypass it, the port may require changes in Mutter.
+
+### Windows 11
+
+Save the active paths with [QueryDisplayConfig](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-querydisplayconfig) and validate the proposed layout with [SetDisplayConfig](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdisplayconfig). If the mode is missing, assess [monitor driver overrides](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/overriding-monitor-edids) separately. For the curve, one possible route is an [indirect display driver](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/indirect-display-driver-model-overview) and a Direct3D presenter. Check latency, the hardware pointer and secure desktop transitions early.
+
+### macOS
+
+[List the modes](https://developer.apple.com/documentation/coregraphics/cgdisplaycopyalldisplaymodes%28_%3A_%3A%29) on the exact Mac and adapter before trying to [select one](https://developer.apple.com/documentation/coregraphics/cgdisplaysetdisplaymode%28_%3A_%3A_%3A%29). If the timing is missing, investigate that first. For the curve, try presenting a separate workspace through [ScreenCaptureKit](https://developer.apple.com/documentation/screencapturekit) and Metal. Check recording permissions, capture loops, protected content, pointer mapping and Spaces.
+
+## Before sharing a beta
+
+- Repeat the switch after a reboot and a reconnect. Test laptop mirroring and glasses-only use.
+- Check for one pointer that hits small targets at every corner. Confirm screenshots and screen sharing stay flat.
+- Verify setup, uninstall and recovery without changing unrelated displays. Stop on a link failure.
+- [Report the setup and results](REPORTING.md), including anything you could only verify on one device.
