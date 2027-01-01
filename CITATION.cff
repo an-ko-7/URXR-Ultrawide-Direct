@@ -6,6 +6,4 @@ authors:
   - name: "URXR Ultrawide Direct contributors"
 repository-code: "https://github.com/an-ko-7/URXR-Ultrawide-Direct"
 url: "https://github.com/an-ko-7/URXR-Ultrawide-Direct"
-license:
-  - MIT
-  - GPL-2.0-or-later
+license: MIT

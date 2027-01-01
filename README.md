@@ -44,8 +44,8 @@ Use a computer you can recover locally. Setup temporarily changes the display mo
 
 [How it works](docs/ENGINEERING.md) · [Field notes and measurements](logs/INDEX.md) · [Report a problem](docs/REPORTING.md)
 
-## Use and credit
+## License
 
-You can use, modify and sell the standalone UUD tools under the [MIT License](LICENSE). Keep the copyright and license notices with copies or substantial portions. The optional [KWin plugin](kwin/curve.cpp) remains [GPL-2.0-or-later](kwin/COPYING). See [licensing and credits](NOTICES.md) for the full scope.
+All UUD source code, including the optional [KWin plugin](kwin/curve.cpp), is available under the [MIT License](LICENSE). Keep the copyright and license notices with copies or substantial portions. See [third-party credits](NOTICES.md) for KDE dependencies and artwork.
 
 *Co-developed with Codex GPT-6.3 Astra.*

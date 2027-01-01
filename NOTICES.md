@@ -2,8 +2,8 @@
 
 ## Licensing
 
-- The [MIT License](LICENSE) covers the original standalone launcher, setup tools, scripts, checks, documentation and diagrams. This includes the independent [reconstruction shader](kwin/reconstruction.h) and [offscreen renderer](kwin/filter-check.cpp). Keep the required notices when reusing the MIT material.
-- The optional KWin integration ([effect](kwin/curve.cpp) and [plugin metadata](kwin/curve.json)) remains under [GPL-2.0-or-later](kwin/COPYING). Distribute the combined plugin under those terms and retain the MIT notice for the included shader. The flat toggle works independently of the plugin.
+- The [MIT License](LICENSE) covers all original UUD code, including the [KWin plugin](kwin/curve.cpp), [shader](kwin/reconstruction.h) and [offscreen renderer](kwin/filter-check.cpp). It also covers the original documentation and diagrams.
+- KWin and its [effect API](https://github.com/KDE/kwin/blob/v6.6.7/src/effect/effect.h) are external dependencies with their own licenses. When distributing a compiled plugin linked to KWin, check the terms of the KDE components you use. The [GPL version 2 text](docs/third-party/KWin-GPL-2.0.txt) is included for reference.
 - The [product illustration](docs/assets/urxr-one.webp) and [desktop preview](docs/assets/desktop.webp) are excluded from the software license. Third-party material retains its existing rights. License texts retain their own terms.
 
 ## Sources and further reading

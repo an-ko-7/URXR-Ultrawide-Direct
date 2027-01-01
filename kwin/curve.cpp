@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 // Uses KWin's effect API and the offscreen rendering pattern from KDE Zoom.
 #include "config-kwin.h"
 #include "reconstruction.h"
