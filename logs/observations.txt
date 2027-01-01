@@ -48,3 +48,11 @@ The earlier machine history includes a sustained AMD display stall with
 DMCUB and page-flip timeouts during a lock/reconnect event. It preceded
 these trials. There is no established causal link. Timers cannot repair
 an unresponsive compositor, a GPU lockup or a disconnected fallback.
+
+1 Jan 2027 / Small text through the glasses / wearer report
+The wearer compared synthetic text charts with the same 1500R projection
+at 2560x1080, 60 Hz. A used the released detail filter. B redrew the text
+at twice the width and height before reducing it to the same output.
+After a replay, the wearer reported a very slight improvement with B.
+The released filter was restored. The CPU and memory figures come from
+separate virtual KWin runs with an animated test app.

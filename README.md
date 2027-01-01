@@ -22,7 +22,7 @@ UUD lets you change the shape of **one KDE desktop** from the taskbar. Spread yo
 
 ![Illustration comparing the 2560 × 1440 90 Hz normal desktop and the 2560 × 1080 60 Hz ultrawide desktop](docs/assets/modes.svg)
 
-Both modes send 2,560 pixels across. Ultrawide uses smaller interface elements to fit about **one third more workspace across** at the supplied settings. Fine text can look softer, especially with the curve on.
+Ultrawide fits about **one third more workspace across** at the supplied settings. Choose normal mode when you want the sharpest small text.
 
 1. **Plug in the glasses** directly and pin **UUD** to your taskbar. Right-click → **Check URXR connection** to see whether both modes are ready.
 2. **Click to switch.** On a prepared connection the desktop switches immediately, without launching a companion app. The picture may blink briefly.
@@ -35,6 +35,12 @@ Both modes send 2,560 pixels across. Ultrawide uses smaller interface elements t
 ![Illustration of the same workspace and pointer on a flat desktop and with the 1500R curve](docs/assets/curve.svg)
 
 Right-click → **Enable 1500R curve**. The optional effect bends the desktop and pointer together. Turn it off to keep the same wide workspace flat. This is one continuous desktop. The glasses handle tracking themselves.
+
+## How sharp is small text?
+
+Both modes send 2,560 pixels across. Ultrawide drops from 1,440 to 1,080 rows and scales the interface down to fit more on screen. That leaves fewer pixels to draw each letter, so fine text can look a little softer, especially near the center of the curve.
+
+The curve includes a lightweight sharpening filter. We left **2× supersampling** out because it made text only slightly easier to read through the glasses. During motion, the test app and KWin together used almost three times as much CPU, and the curve needed four times as much buffer memory. [See the clarity and performance measurements](logs/INDEX.md#text-and-rendering).
 
 ## Will it work on my setup?
 
