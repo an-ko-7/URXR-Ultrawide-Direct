@@ -1,6 +1,8 @@
-# Install URXR Wide on KDE Plasma
+# Install UUD on KDE Plasma
 
 This is a source release for experienced Linux users. **Start with the flat toggle.** The curve is optional and runs inside the desktop compositor.
+
+The launcher keeps the command name `urxr-wide` so existing shortcuts and settings continue to work.
 
 ## Before you begin
 
@@ -31,7 +33,7 @@ desktop-file-validate "$HOME/.local/share/applications/urxr-wide.desktop"
 kbuildsycoca6
 ```
 
-Find **URXR Wide** in the KDE application menu, pin it to the taskbar and open **Check URXR connection** from its context menu. Click the icon to switch. When prompted, reconnect only the same glasses within 90 seconds to the same port. Wait for setup cleanup before using that port for any other monitor. Choose **Keep wide** within 15 seconds if the picture looks right.
+Find **URXR Ultrawide Direct (UUD)** in the KDE application menu, pin it to the taskbar and open **Check URXR connection** from its context menu. Click the icon to switch. When prompted, reconnect only the same glasses within 90 seconds to the same port. Wait for setup cleanup before using that port for any other monitor. Choose **Keep wide** within 15 seconds if the picture looks right.
 
 ## Optional layout watcher
 

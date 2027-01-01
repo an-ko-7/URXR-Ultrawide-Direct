@@ -7,7 +7,8 @@ if not re.fullmatch(r"/[A-Za-z0-9_./-]+",home):sys.exit("Please write and quote 
 cmd=home+"/.local/bin/urxr-wide"
 print(f"""[Desktop Entry]
 Type=Application
-Name=URXR Wide
+Name=URXR Ultrawide Direct (UUD)
+Keywords=UUD;URXR;Ultrawide;Direct;
 Comment=Toggle 1440p and ultrawide. Right-click to check the connection.
 Icon={home}/.local/share/icons/urxr-wide.svg
 Exec={cmd} toggle

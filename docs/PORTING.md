@@ -1,4 +1,4 @@
-# What would it take to port URXR Wide?
+# What would it take to port UUD?
 
 The quickest useful port is a flat toggle. First prove that the operating system can send **2560 × 1080 at exactly 60 Hz with the working timing** and restore the old desktop. Adding curvature is a separate project. The current effect runs inside KDE's window manager, where it can draw the desktop and pointer together.
 

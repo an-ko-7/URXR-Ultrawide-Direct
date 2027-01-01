@@ -20,7 +20,7 @@ def clear_curve():
             require(effect('isEffectLoaded',name)=='b false','KDE did not unload the curve.')
 def enable_curve():
     d,l=read()
-    require(d['exact'] and matches(d,l,True),'The 1500R effect needs the tested URXR wide mode.')
+    require(d['exact'] and matches(d,l,True),'The 1500R effect needs the supported UUD mode.')
     if any(effect('isEffectLoaded',item)=='b true' for item in legacy):clear_curve()
     if effect('isEffectLoaded')=='b true':
         if 'active=1 pointer=1' in curve_status():return
@@ -53,7 +53,7 @@ def mode(d,t):
     return choices[0]
 helper = Path('/usr/local/libexec/urxr-wide-adaptive')
 param = Path('/sys/module/drm/parameters/edid_firmware')
-title = 'URXR Wide'
+title = 'URXR Ultrawide Direct (UUD)'
 def profile(raw):
     import runpy
     lib = src.parent.parent/'tools/timing.py'
@@ -251,7 +251,7 @@ def connection_info(d,l):
     if param.read_text().strip():
         note='Display setup is in progress. Wait for it to finish.'
     elif not d['exact']:
-        note='Ultrawide needs one reconnect. Click URXR Wide and wait for the reconnect instructions before unplugging.'
+        note='Ultrawide needs one reconnect. Click UUD and wait for the reconnect instructions before unplugging.'
     else:
         mode(d,wide)
         note='Both modes are ready. You can switch without reconnecting.'
@@ -265,10 +265,10 @@ def toggle(*,wide_only=False):
     if d['timing']==wide:
         if wide_only:
             print('Ultrawide already active',flush=True)
-            return sp.run(['/usr/bin/notify-send','URXR Wide','Ultrawide is already active.'],timeout=3)
+            return sp.run(['/usr/bin/notify-send',title,'Ultrawide is already active.'],timeout=3)
         return restore()
     if wide_only and not d['exact']:
-        raise RuntimeError('Ultrawide needs one reconnect. Nothing changed. Click URXR Wide for guided setup.')
+        raise RuntimeError('Ultrawide needs one reconnect. Nothing changed. Click UUD for guided setup.')
     if d['exact']:
         mode(d,wide)
     if l and not (d['replicationSource'] or l['replicationSource']):
@@ -320,5 +320,5 @@ if __name__=='__main__':
         print(e,file=sys.stderr)
         if sys.argv[1:]==['sync']:sys.exit(0)
         if sys.argv[1:] not in (['status'],['curve-status']):
-            sp.run(['/usr/bin/notify-send','URXR Wide',str(e) if isinstance(e,RuntimeError) else 'Check the glasses and KDE Display Configuration.'],timeout=3)
+            sp.run(['/usr/bin/notify-send',title,str(e) if isinstance(e,RuntimeError) else 'Check the glasses and KDE Display Configuration.'],timeout=3)
         sys.exit(1)

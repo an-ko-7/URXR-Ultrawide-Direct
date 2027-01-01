@@ -1,4 +1,4 @@
-# How URXR Wide works
+# How UUD works
 
 The launcher chooses the exact display timing and scaling. The optional KWin effect reshapes the final desktop and moves the pointer through the same map. It uses a 1 m reference distance, a 70° span and a 1.5 m radius. These are software parameters. No calibration of the lenses is implied.
 

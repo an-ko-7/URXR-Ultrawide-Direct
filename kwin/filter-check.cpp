@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 // Offscreen only. No Wayland, DRM modesets, KWin or desktop pixels.
 #include <EGL/egl.h>
 #include <EGL/eglext.h>

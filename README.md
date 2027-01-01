@@ -1,8 +1,8 @@
-# URXR Wide
+# URXR Ultrawide Direct (UUD)
 
 **One click to switch between a normal and an ultrawide Linux desktop in your glasses.** Runs in Direct mode on KDE Plasma. No SDK, URXR Connect app or external ultrawide monitor required.
 
-[URXR One](https://www.unseen-reality.com/faq) glasses plug into a computer over USB-C and put a large virtual screen in front of you. URXR Wide lets you change the shape of that screen from the taskbar. Keep your editor, browser and notes side by side, then switch back for larger text or smoother video.
+[URXR One](https://www.unseen-reality.com/faq) glasses plug into a computer over USB-C and put a large virtual screen in front of you. UUD lets you change the shape of that screen from the taskbar. Keep your editor, browser and notes side by side, then switch back for larger text or smoother video.
 
 ![A curved KDE desktop with a system monitor on the left and a video editor on the right](docs/assets/desktop.webp)
 
@@ -16,7 +16,7 @@
 
 Both modes send 2,560 pixels across. Ultrawide uses smaller interface elements to fit about **one third more workspace across** at the supplied settings. Fine text can look softer, especially with the curve on.
 
-1. **Plug in the glasses** directly and pin **URXR Wide** to your taskbar. Right-click → **Check URXR connection** to see whether both modes are ready.
+1. **Plug in the glasses** directly and pin **UUD** to your taskbar. Right-click → **Check URXR connection** to see whether both modes are ready.
 2. **Click to switch.** On a prepared connection the desktop switches immediately, without launching a companion app. The picture may blink briefly.
 3. **Choose Keep wide within 15 seconds.** Otherwise the utility requests normal mode again. Click the button once more to return to normal whenever you like.
 
@@ -36,4 +36,10 @@ Use a computer you can recover locally. Setup temporarily changes the display mo
 
 [How it works](docs/ENGINEERING.md) · [Field notes and measurements](logs/INDEX.md) · [Report a problem](docs/REPORTING.md)
 
-Independent community project. [GPL-2.0-or-later](COPYING) · [Credits and sources](NOTICES.md)
+## Use and credit
+
+You can use, modify and sell the standalone UUD tools under the [MIT License](LICENSE). Keep the copyright and license notices with copies or substantial portions. The optional [KWin plugin](kwin/curve.cpp) remains [GPL-2.0-or-later](kwin/COPYING). See [licensing and credits](NOTICES.md) for the full scope.
+
+If UUD helps your project, we’d appreciate a link to [URXR Ultrawide Direct (UUD)](https://github.com/an-ko-7/URXR-Ultrawide-Direct). A [citation](CITATION.cff) is welcome and optional.
+
+*Co-developed with Codex GPT-6.3 Astra.*
